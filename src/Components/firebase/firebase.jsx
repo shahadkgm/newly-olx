@@ -1,12 +1,10 @@
 // firebase.js
 
-// ✅ Import required Firebase services
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 import { getFirestore, collection, getDocs } from "firebase/firestore";
 
-// ✅ Your Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBIVQd3W_CufJoD-GsI-AifZIrIKpF7TFY",
   authDomain: "clone-olx-6ce22.firebaseapp.com",
@@ -17,16 +15,15 @@ const firebaseConfig = {
   measurementId: "G-TFEW7XJJSE"
 };
 
-// ✅ Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// ✅ Firebase services
+// Firebase services
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 const storage = getStorage(app);
 const fireStore = getFirestore(app);
 
-// ✅ Function to fetch products from Firestore
+// Function to fetch products from Firestore
 const fetchFromFirestore = async () => {
   try {
     const productsCollection = collection(fireStore, "products");
@@ -43,7 +40,7 @@ const fetchFromFirestore = async () => {
   }
 };
 
-// ✅ Export for use in other files
+//  Export for use in other files
 export {
   auth,
   provider,

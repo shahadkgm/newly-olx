@@ -30,13 +30,13 @@ const Card = ({items}) => {
 
             </div>
 
-            {/* Display details */}
+            {/*  details */}
             <div  className='details p-1 pl-4 pr-4' >
-            <h1 style={{ color: '#002f34' }} className="font-bold text-xl">₹ {item.price}</h1>
-            <p className="text-sm pt-2">{item.category}</p>
-            <p className="pt-2">{item.title}</p>
+            <h1 style={{ color: '#002f34' }} className="font-bold text-xl">Price  : ₹ {item.price}</h1>
+            <p className="text-sm pt-2"><span className='font-bold :'>Items   </span>{item.category}</p>
+            <p className="pt-2"><span className='font-bold :'>title :   </span>{item.title}</p>
 
-         {/* Fav Icon */}
+         {/* Fav */}
 
          <div   className='absolute flex justify-center items-center p-2 bg-white rounded-full top-3 right-3 cursor-pointer'>
           <img className='w-5' src={Favorite} alt="" />
