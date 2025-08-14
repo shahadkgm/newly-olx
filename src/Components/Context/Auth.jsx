@@ -1,6 +1,6 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { createContext, useContext, useEffect, useState } from "react";
-import { auth } from "../Firebase/Firebase";
+import { auth } from "../firebase/firebase";
 
 
 const AuthContext = createContext(null);

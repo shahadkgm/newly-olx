@@ -1,9 +1,9 @@
 import { Modal, ModalBody } from "flowbite-react"
 import { useState } from "react"
-import Input from "../Input/Input"
+import Input from "../InputPage/Input"
 import { UserAuth } from "../Context/Auth"
 import { addDoc, collection } from "firebase/firestore"
-import { fetchFromFirestore, fireStore } from "../Firebase/Firebase"
+import { fetchFromFirestore, fireStore } from "../firebase/firebase"
 import fileUpload from '../../assets/fileUpload.svg'
 import loading from '../../assets/loading.gif'
 import close from '../../assets/close.svg'
@@ -24,7 +24,7 @@ const Sell = (props) => {
     const auth = UserAuth();
 
     const handleImageUpload = (event)=>{
-        if(event.target.files) setImage(event.target.files[0])
+        if(event.target.files[0]) setImage(event.target.files[0])
     }
     
     const handleSubmit = async (event)=>{
@@ -91,10 +91,11 @@ const Sell = (props) => {
             setImage(null);
             const datas = await fetchFromFirestore();
             setItems(datas)
+            console.log("data from firebase",datas)
             toggleModalSell();
             
         } catch (error) {
-            console.log(error);
+            console.log("error from sell",error);
             alert('failed to add items to the firestore')
             
         }finally{

@@ -4,7 +4,7 @@ import Login from '../Modal/Login'
 import Sell from '../Modal/Sell'
 import Card from '../Card/Card'
 import { ItemsContext } from '../Context/Item'
-import { fetchFromFirestore } from '../Firebase/Firebase'
+import { fetchFromFirestore } from '../firebase/firebase'
 
 
 const Home = () => {

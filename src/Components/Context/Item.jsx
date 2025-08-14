@@ -1,6 +1,6 @@
 import { collection, getDocs } from "firebase/firestore";
 import { createContext, useContext, useEffect, useState } from "react";
-import { fireStore } from "../Firebase/Firebase";
+import { fireStore } from "../firebase/firebase";
 
 const Context = createContext(null);
 export const ItemsContext = ()=> useContext(Context) //customHook

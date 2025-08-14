@@ -4,7 +4,7 @@ import search from '../../assets/search1.svg'
 import arrow from '../../assets/arrow-down.svg'
 import searchWt from '../../assets/search.svg'
 import {useAuthState} from 'react-firebase-hooks/auth'
-import { auth } from '../Firebase/Firebase'
+import { auth } from '../firebase/firebase'
 import addBtn from '../../assets/addButton.png'
 
 
