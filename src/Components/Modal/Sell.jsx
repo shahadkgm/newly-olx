@@ -7,6 +7,7 @@ import { fetchFromFirestore, fireStore } from "../firebase/firebase"
 import fileUpload from '../../assets/fileUpload.svg'
 import loading from '../../assets/loading.gif'
 import close from '../../assets/close.svg'
+import {toast} from 'react-toastify'
 
 
 
@@ -31,7 +32,7 @@ const Sell = (props) => {
         event.preventDefault();
 
         if(!auth?.user){
-            alert('Please login to continue');
+            toast.warning('Please login to continue');
             return;
         }
 

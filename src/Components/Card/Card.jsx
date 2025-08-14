@@ -22,7 +22,7 @@ const Card = ({items}) => {
           className='relative w-full h-72 rounded-md border-solid bg-gray-50 overflow-hidden cursor-pointer'
           >
 
-            {/* Display Images */}
+            {/*  images */}
             <div  className='w-full flex justify-center p-2 overflow-hidden'>
               <img
               className='h-36 object-contain'

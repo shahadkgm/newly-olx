@@ -16,12 +16,13 @@ const Home = () => {
   const toggleModalSell = () => {setModalSell(!openModalSell)}
 
 
-  const itemsCtx =ItemsContext();//refers to the context value;
-
+  const itemsCtx =ItemsContext();//context value;
+console.log("itemcontx",itemsCtx)
   useEffect(()=>{
 
     const getItems = async ()=>{
       const datas = await fetchFromFirestore();
+      console.log("datas",datas)
       itemsCtx ?.setItems(datas); // Fetch and set items in context
     }
     
@@ -44,6 +45,7 @@ const Home = () => {
      <Sell setItems={(itemsCtx).setItems} toggleModalSell={toggleModalSell} status={openModalSell}  />
 
       <Card items={(itemsCtx).items  || []} />
+      
     </div>
   )
 }
