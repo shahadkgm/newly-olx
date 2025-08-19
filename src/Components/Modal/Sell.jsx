@@ -71,7 +71,7 @@ const Sell = (props) => {
   
 
         if(!trimmedTitle || !trimmedCategory ||!trimmedPrice || !trimmedDescription  ){
-            alert('All fields are required');
+          toast.warning('All fields are required');
             setSubmitting(false)
             return;
         }

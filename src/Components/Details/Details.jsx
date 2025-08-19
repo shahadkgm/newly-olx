@@ -1,21 +1,48 @@
 import Navbar from "../Navbar/Navbar"
-import { useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import {  ItemsContext } from '../Context/Item';
 import Login from "../Modal/Login";
 import Sell from "../Modal/Sell";
+import { auth } from "../firebase/firebase";
+import { useAuthState } from "react-firebase-hooks/auth";
+import {  doc, deleteDoc } from 'firebase/firestore';
+import { fireStore } from "../firebase/firebase";
+
 
 
 const Details = () => {
+    const navigate=useNavigate()
   const location = useLocation(); 
   const { item } = location.state || {}; 
-
+   const [user]=useAuthState(auth)
   const [openModal, setModal] = useState(false);
   const [openModalSell, setModalSell] = useState(false);
   const itemsCtx= ItemsContext();
 
   const toggleModal = () => setModal(!openModal);
   const toggleModalSell = () => setModalSell(!openModalSell);
+
+  const handleEdit=(item)=>{
+      console.log("id from itemedit",item)
+      navigate("/Edit",{state:{item}})
+  }
+
+
+  const handleDelete=async(item)=>{
+    if (!window.confirm("Are you sure you want to delete this item?")) return;
+
+        const docRef=doc(fireStore,"products",item.id)
+        try {
+         await deleteDoc(docRef) 
+
+          console.log("deleted succussfully")
+          navigate("/")
+            } catch (error) {
+          console.error("error from delete in details",error)
+          }       
+ 
+          }
 
   return (
       <div>
@@ -40,6 +67,27 @@ const Details = () => {
                       <p className="p-1 pl-0 font-bold">Seller: {item?.userName}</p>
                       <p className="p-1 pl-0 text-sm">{item?.createdAt}</p>
                   </div>
+                    {user?
+
+                     <div className='mt-5'>
+                    <button className="bg-green-500 text-xl rounded mr-3 " onClick={()=>handleEdit(item)}>  
+                      <span className='mr-4 ml-4'>
+                      Edit
+                      </span >  
+                      </button>
+                   <button className="bg-red-500 text-xl rounded  " onClick={()=>handleDelete(item)}>
+                    
+                     <span className='mr-4 ml-4'>
+                      DELETE
+                      </span >  
+                    </button>
+
+                  </div>
+                  
+                                 : 
+                  <p>editing not allowed</p>
+                    }
+                 
               </div>
           </div>
 

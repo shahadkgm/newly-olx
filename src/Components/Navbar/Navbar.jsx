@@ -1,18 +1,25 @@
 import './Navbar.css'
-import logo from '../../assets/symbol.png'
+import logo from '../../assets/olx-logo.svg'
 import search from '../../assets/search1.svg'
 import arrow from '../../assets/arrow-down.svg'
 import searchWt from '../../assets/search.svg'
 import {useAuthState} from 'react-firebase-hooks/auth'
 import { auth } from '../firebase/firebase'
 import addBtn from '../../assets/addButton.png'
-import { Link } from 'react-router-dom'
-
+import { Link, useNavigate } from 'react-router-dom'
+import Favorite from '../../assets/favorite.svg';
 
 const Navbar = (props) => {
-    const LogOut=()=>{
-        auth.signOut()
+    const navigate=useNavigate()
+   
+    const LogOut=async()=>{
+        
+       await auth.signOut()
+       navigate("/")
     }
+    // const HandleFavorite=()=>{
+    //     navigate("/favorite")
+    // }
     const [user] = useAuthState(auth)
     const {toggleModal ,toggleModalSell } = props
   return (
@@ -36,6 +43,14 @@ const Navbar = (props) => {
                     <p className="font-bold mr-3" >English</p>
                     <img src={arrow} alt="" className='w-5 cursor-pointer' />
                 </div>
+                <Link to="/favorites">
+                
+                    <button >
+                    <img src={Favorite} alt="" className='w-[50px] pl-2 '/>
+
+                    </button>
+                </Link>
+                    
 
                 {!user ? (
                     <p className='font-bold underline ml-5 cursor-pointer' style={{color: '#002f34'}}>Login</p>
@@ -92,6 +107,7 @@ const Navbar = (props) => {
                 </ul>
 
             </div>
+            
 
 
           
