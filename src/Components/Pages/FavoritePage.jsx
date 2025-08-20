@@ -12,10 +12,11 @@ const FavoritePage = () => {
   }
 
   return (
-    <div className="p-10 px-5 sm:px-15 md:px-30 lg:px-40 min-h-screen">
+   <div>
+             <Navbar   />
+     <div className="p-10 px-5 sm:px-15 md:px-30 lg:px-40 min-h-screen">
         
 
-             <Navbar   />
         
 
       <h1 style={{ color: '#002f34' }} className="text-2xl mb-4">Your Favorites</h1>
@@ -45,6 +46,7 @@ const FavoritePage = () => {
         ))}
       </div>
     </div>
+   </div>
   );
 };
 
