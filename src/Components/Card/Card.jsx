@@ -4,11 +4,10 @@ import Favorite from '../../assets/favorite.svg';
 import { FavoriteContext } from '../Context/FavoriteContex';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/firebase';
-import { Button } from 'flowbite-react';
 
 const Card = ({ items }) => {
   const[user]=useAuthState(auth)
-  const { favorite, toggleFavorite } = useContext(FavoriteContext); // Fixed 'favorites' to 'favorite'
+  const { favorite, toggleFavorite } = useContext(FavoriteContext); 
 
   const handleFavorite = (item) => {
     toggleFavorite(item); // Add/remove item from favorites
@@ -29,37 +28,22 @@ const Card = ({ items }) => {
           <div
             key={item.id}
             style={{ borderWidth: '1px', borderColor: 'lightgray' }}
- suicidio className="relative w-full h-72 rounded-md border-solid bg-gray-50"
+  className="relative w-full h-72 rounded-md border-solid bg-gray-50"
           >
-            <Link
-              to={`/details/${item.id}`} // Made route dynamic
-              state={{ item }}
-              className="block h-full"
-            >
-              {/* Image */}
-              <div className="w-full flex justify-center p-2 overflow-hidden">
-                <img
-                  className="h-36 object-contain"
-                  src={item.imageUrl || 'https://via.placeholder.com/150'}
-                  alt={`Image of ${item.title}`}
-                />
-              </div>
-
-              {/* Details */}
-              <div className="details p-1 pl-4 pr-4">
-                <h2 style={{ color: '#002f34' }} className="font-bold text-xl">
-                  Price: ₹ {item.price}
-                </h2>
-                <p className="text-sm pt-1">
-                  <span className="font-bold">Items </span>
-                  {item.category}
-                </p>
-                <p>
-                  <span className="font-bold">Title: </span>
-                  {item.title}
-                </p>
-              </div>
-            </Link>
+           <Link to={'/details'} state={{ item }}>
+                         <div className="w-full flex justify-center p-2 overflow-hidden">
+                           <img
+                             className="h-36 object-contain"
+                             src={item.imageUrl || 'https://via.placeholder.com/150'}
+                             alt={item.title}
+                           />
+                         </div>
+                         <div className="details p-1 pl-4 pr-4">
+                           <h1 className="font-bold text-xl">₹ {item.price}</h1>
+                           <p><b>Items:</b> {item.category}</p>
+                           <p><b>Title:</b> {item.title}</p>
+                         </div>
+                       </Link>
 
             {/* Favorite Button */}
             {user?
@@ -79,7 +63,7 @@ const Card = ({ items }) => {
                 }}
               />
             </button>
-  : <p> </p>
+  : null
 
 
 

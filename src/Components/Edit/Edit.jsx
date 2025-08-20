@@ -21,6 +21,7 @@ function Edit() {
     
     const HandleSubmit=async(e)=>{
       e.preventDefault()
+      console.log("uid from userEdit",user.uid)
 
         // const trimmedTitle=title.trim();
         // const trimmedCategory=category.trim();
